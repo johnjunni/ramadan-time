@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sehri Time Today & Iftar Time Today - Ramadan Calendar 2027</title>
+  <meta name="description"
+    content="Check Sehri Time Today & Iftar Time Today. Ramadan Calendar 2027 for Pakistan, Saudi, UAE, UK, USA. Live Countdown, 30 Days Timetable, Sehri & Iftar Dua.">
+  <meta name="keywords"
+    content="sehri time today, iftar time today, ramadan calendar 2027, ramadan timings, sehri iftar time peshawar karachi dubai makkah">
+  <meta name="author" content="Ramadan Time">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="geo.region" content="WORLD">
+  <meta name="geo.placename" content="Global">
+  <link rel="canonical" href="https://ramadan-time.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sehri Time Today & Iftar Time Today - Ramadan 2027">
+  <meta property="og:description" content="Live Sehri & Iftar Countdown + 30 Days Ramadan Calendar for Your City.">
+  <meta property="og:url" content="https://ramadan-time.vercel.app/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script
+    type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Ramadan Time","url":"https://ramadan-time.vercel.app/","inLanguage":"en","publisher":{"@type":"Organization","name":"Ramadan Time","url":"https://ramadan-time.vercel.app/"}}</script>
+  <script
+    type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Sehri Time Today & Iftar Time Today","url":"https://ramadan-time.vercel.app/","description":"Live Sehri and Iftar timings worldwide","inLanguage":"en","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ramadan-time.vercel.app/"},{"@type":"ListItem","position":2,"name":"Ramadan Calendar","item":"https://ramadan-time.vercel.app/#calendar"}]}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is Sehri time today?","acceptedAnswer":{"@type":"Answer","text":"Sehri time today is Fajr time in your city. Select your city above to see today's exact Sehri time."}},
+{"@type":"Question","name":"What is Iftar time today?","acceptedAnswer":{"@type":"Answer","text":"Iftar time today is Maghrib time in your city. Check the live countdown above for today's exact Iftar time."}},
+{"@type":"Question","name":"How many Roza in Ramadan?","acceptedAnswer":{"@type":"Answer","text":"There are 29 or 30 Roza in Ramadan depending on moon sighting."}},
+{"@type":"Question","name":"What is Sehri Dua?","acceptedAnswer":{"@type":"Answer","text":"Sehri Dua is: Wa Bisawmi Ghadin Nawaitu Min Shahri Ramadan."}},
+{"@type":"Question","name":"What is Iftar Dua?","acceptedAnswer":{"@type":"Answer","text":"Iftar Dua is: Allahumma Inni Laka Sumtu Wa Bika Aamantu Wa Alayka Tawakkaltu Wa Ala Rizqika Aftartu."}}
+]}</script>
+  <script
+    type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"Ramadan 2027","startDate":"2027-02-17","endDate":"2027-03-18","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"Worldwide","address":"Worldwide"},"description":"Ramadan 2027 - Sehri and Iftar timings worldwide"}</script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <nav class="nav"><a href="/" class="logo">🌙 <span>Ramadan</span> Time</a>
+      <div class="nav-links"><a href="#today">Today</a><a href="#calendar">Calendar</a><a href="#duas">Duas</a><a
+          href="#faq">FAQ</a></div><span class="live-badge">● RAMADAN 2027</span>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="today">
+      <h1>Sehri Time Today & Iftar Time Today</h1>
+      <p><span id="todayDate"></span> | <span id="hijriDate"></span> | <span id="rozaNo" class="roza-pill"></span></p>
+
+      <div class="aeo-box">
+        <p><b>Quick Answer:</b> Today Sehri Time in <b><span id="aeoCity">Peshawar</span></b> is <b><span
+              id="aeoSehri">--:--</span></b> and Iftar Time is <b><span id="aeoIftar">--:--</span></b>.</p>
+        <p class="aeo-small">Times via Aladhan API - Please confirm with your local Masjid.</p>
+      </div>
+
+      <!-- CITY SELECTOR -->
+      <div class="city-box">
+        <label>Select Your City - Worldwide</label>
+        <div class="city-row">
+          <select id="citySelect" onchange="changeCity(this.value)"></select>
+          <button onclick="useMyLocation()" class="btn-loc">📍 Use My Location</button>
+        </div>
+        <div class="quick-label">Pakistan:</div>
+        <div class="quick-row" id="pakCities"></div>
+        <div class="quick-label">Gulf / Khaleej:</div>
+        <div class="quick-row" id="gulfCities"></div>
+        <div class="quick-label">UK / USA / Europe:</div>
+        <div class="quick-row" id="worldCities"></div>
+      </div>
+
+      <!-- COUNTDOWN -->
+      <div class="countdown-box">
+        <p id="countLabel">Iftar in</p>
+        <p id="countdown" class="count-num">00 : 00 : 00</p>
+        <p id="countSub" class="count-sub">Loading...</p>
+      </div>
+
+      <!-- TODAY TIMES -->
+      <div class="grid-2">
+        <div class="time-card sehri-card">
+          <p>🌅 SEHRI TIME</p>
+          <h2 id="sehriTime">--:--</h2>
+          <p>End Sehri before Fajr</p>
+        </div>
+        <div class="time-card iftar-card">
+          <p>🌇 IFTAR TIME</p>
+          <h2 id="iftarTime">--:--</h2>
+          <p>Break Fast at Maghrib</p>
+        </div>
+      </div>
+      <p id="liveStatus" class="live-status">Loading live times...</p>
+    </section>
+
+    <section id="calendar">
+      <h2>Ramadan Calendar 2027 - 30 Days Sehri & Iftar Timetable</h2>
+      <p class="sub">Full 30 Days Calendar for <b id="calCity">Peshawar</b></p>
+      <div class="table-box">
+        <table>
+          <thead>
+            <tr>
+              <th>Roza</th>
+              <th>Date</th>
+              <th>Sehri</th>
+              <th>Iftar</th>
+            </tr>
+          </thead>
+          <tbody id="calendarBody">
+            <tr>
+              <td colspan="4" style="text-align:center">Loading Calendar...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="duas">
+      <h2>Sehri Dua & Iftar Dua</h2>
+      <div class="grid-2">
+        <div class="dua-box">
+          <h3>🌅 Sehri Ki Dua</h3>
+          <p class="arabic">وَبِصَوْمِ غَدٍ نَّوَيْتُ مِنْ شَهْرِ رَمَضَانَ</p>
+          <p><b>Transliteration:</b> Wa Bisawmi Ghadin Nawaitu Min Shahri Ramadan</p>
+          <p><b>Meaning:</b> I intend to fast tomorrow in the month of Ramadan.</p><button
+            onclick="copyDua('Wa Bisawmi Ghadin Nawaitu Min Shahri Ramadan')" class="btn-copy">Copy Dua</button>
+        </div>
+        <div class="dua-box green">
+          <h3>🌇 Iftar Ki Dua</h3>
+          <p class="arabic">اَللّٰهُمَّ اِنِّی لَکَ صُمْتُ وَبِکَ اٰمَنْتُ وَعَلَيْکَ تَوَکَّلْتُ وَعَلٰی رِزْقِکَ
+            اَفْطَرْتُ</p>
+          <p><b>Transliteration:</b> Allahumma Inni Laka Sumtu Wa Bika Aamantu Wa Alayka Tawakkaltu Wa Ala Rizqika
+            Aftartu</p>
+          <p><b>Meaning:</b> O Allah, I fasted for You, I believe in You, I trust in You, and I break my fast with Your
+            provision.</p><button
+            onclick="copyDua('Allahumma Inni Laka Sumtu Wa Bika Aamantu Wa Alayka Tawakkaltu Wa Ala Rizqika Aftartu')"
+            class="btn-copy">Copy Dua</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="faq-box">
+      <h2>Frequently Asked Questions - Ramadan 2027</h2>
+      <div>
+        <h3>What is Sehri time today?</h3>
+        <p>Sehri time is Fajr time in your city. Select your city above to see today's exact Sehri time.</p>
+      </div>
+      <div>
+        <h3>What is Iftar time today?</h3>
+        <p>Iftar time is Maghrib time in your city. Check the live countdown above.</p>
+      </div>
+      <div>
+        <h3>How many Roza in Ramadan?</h3>
+        <p>There are 29 or 30 Roza depending on moon sighting.</p>
+      </div>
+      <div>
+        <h3>What is Sehri Dua?</h3>
+        <p>Wa Bisawmi Ghadin Nawaitu Min Shahri Ramadan.</p>
+      </div>
+      <div>
+        <h3>What is Iftar Dua?</h3>
+        <p>Allahumma Inni Laka Sumtu Wa Bika Aamantu Wa Alayka Tawakkaltu Wa Ala Rizqika Aftartu.</p>
+      </div>
+    </section>
+
+    <div class="disclaimer">
+      <div class="disclaimer-inner"><span>⚠️</span>
+        <div>
+          <h3>⚠️ Important Disclaimer</h3>
+          <p>Times are calculated via Aladhan API for information purposes only. Please confirm Sehri & Iftar time with
+            your <b>local Masjid</b>. There may be 1-2 minutes difference.</p>
+          <p class="disclaimer-small">Last Updated: <span id="disclaimerDate"></span> | Source: Aladhan API</p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer>© 2027 Ramadan Time - Sehri & Iftar Timings Worldwide | Made in Peshawar</footer>
+  <script src="script.js"></script>
+</body>
+
+</html>
